@@ -55,6 +55,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
+fit_to_longest_item = false
 script = ExtResource("2_2fvhr")
 
 [node name="EditButton" type="Button" parent="MarginContainer/VBoxContainer/Scene/HBoxContainer" unique_id=235531147]

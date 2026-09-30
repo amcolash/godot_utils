@@ -14,11 +14,18 @@ signal value_changed(index: int)
     if options_node:
       update_option()
 
+@export var disabled: bool = false:
+  set(val):
+    disabled = val
+    _update_disabled()
+
 var options_node: PanelContainer
 var total: int = 0
 var _focus_style: StyleBox
 var _empty_style: StyleBoxEmpty = StyleBoxEmpty.new()
 var _pending_options: Array[String] = []
+var _arrow_left: TextureButton
+var _arrow_right: TextureButton
 
 
 func _ready() -> void:
@@ -35,12 +42,12 @@ func _ready() -> void:
     for child in get_children():
       child.reparent(options_node)
 
-    var arrow_left = _setup_button(left_arrow_texture, _on_left)
-    var arrow_right = _setup_button(right_arrow_texture, _on_right)
+    _arrow_left = _setup_button(left_arrow_texture, _on_left)
+    _arrow_right = _setup_button(right_arrow_texture, _on_right)
 
-    add_child(arrow_left)
+    add_child(_arrow_left)
     add_child(options_node)
-    add_child(arrow_right)
+    add_child(_arrow_right)
 
     focus_entered.connect(_update_focus)
     focus_exited.connect(_update_focus)
@@ -52,6 +59,19 @@ func _ready() -> void:
   else:
     update_option()
     _update_focus()
+
+  _update_disabled()
+
+
+func _update_disabled() -> void:
+  focus_mode = Control.FOCUS_NONE if disabled else Control.FOCUS_ALL
+  modulate.a = 0.5 if disabled else 1.0
+  if _arrow_left:
+    _arrow_left.disabled = disabled
+  if _arrow_right:
+    _arrow_right.disabled = disabled
+  if disabled and has_focus():
+    release_focus()
 
 
 func _setup_button(texture: Texture2D, callback: Callable) -> TextureButton:
@@ -119,7 +139,7 @@ func _update_focus() -> void:
 
 
 func _on_left() -> void:
-  if total <= 0:
+  if disabled or total <= 0:
     return
   active_index = posmod(active_index - 1, total)
   update_option()
@@ -129,7 +149,7 @@ func _on_left() -> void:
 
 
 func _on_right() -> void:
-  if total <= 0:
+  if disabled or total <= 0:
     return
   active_index = posmod(active_index + 1, total)
   update_option()
@@ -139,6 +159,8 @@ func _on_right() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+  if disabled:
+    return
   if event.is_action_pressed("ui_left"):
     _on_left()
     accept_event()
