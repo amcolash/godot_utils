@@ -1,11 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://carraytoolgu01"]
+[gd_scene format=3 uid="uid://c2thxu2ey0y41"]
 
-[ext_resource type="Script" path="res://addons/godot_utils/editor/array_tool/array_tool_popup.gd" id="1_popup"]
+[ext_resource type="Script" uid="uid://djmx0c6hk31y5" path="res://addons/godot_utils/editor/array_tool/array_tool_popup.gd" id="1_popup"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_sep"]
 color = Color(0.35, 0.36, 0.4, 1)
 
-[node name="ArrayToolPopup" type="MarginContainer"]
+[node name="ArrayToolPopup" type="MarginContainer" unique_id=1898475514]
 offset_right = 260.0
 offset_bottom = 200.0
 size_flags_horizontal = 3
@@ -16,49 +16,63 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 10
 script = ExtResource("1_popup")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=480454027]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="HeaderLabel" type="Label" parent="VBoxContainer"]
+[node name="HeaderLabel" type="Label" parent="VBoxContainer" unique_id=1163318132]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 text = "Node Array & Spacing"
 horizontal_alignment = 1
 
-[node name="SelectionLabel" type="Label" parent="VBoxContainer"]
+[node name="SelectionLabel" type="Label" parent="VBoxContainer" unique_id=427611902]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
 text = "No Node2D / Node3D selected"
 horizontal_alignment = 1
 
-[node name="HSeparator1" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator1" type="HSeparator" parent="VBoxContainer" unique_id=1471666584]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_sep")
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1191977323]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 6
 columns = 2
 
-[node name="AxisLabel" type="Label" parent="VBoxContainer/GridContainer"]
+[node name="AxisLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1937493054]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 text = "Axis:"
 
-[node name="AxisOption" type="OptionButton" parent="VBoxContainer/GridContainer"]
+[node name="AxisOption" type="OptionButton" parent="VBoxContainer/GridContainer" unique_id=1745971663]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+selected = 0
+item_count = 6
+popup/item_0/text = "+X Axis"
+popup/item_0/id = 0
+popup/item_1/text = "-X Axis"
+popup/item_1/id = 1
+popup/item_2/text = "+Y Axis"
+popup/item_2/id = 2
+popup/item_3/text = "-Y Axis"
+popup/item_3/id = 3
+popup/item_4/text = "+Z Axis"
+popup/item_4/id = 4
+popup/item_5/text = "-Z Axis"
+popup/item_5/id = 5
 
-[node name="SpacingLabel" type="Label" parent="VBoxContainer/GridContainer"]
+[node name="SpacingLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1266417895]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 text = "Spacing:"
 
-[node name="SpacingSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer"]
+[node name="SpacingSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer" unique_id=119204382]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -68,13 +82,13 @@ step = 0.001
 value = 5.0
 suffix = "m"
 
-[node name="CopiesLabel" type="Label" parent="VBoxContainer/GridContainer"]
+[node name="CopiesLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=587774084]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
 text = "Copies:"
 
-[node name="CopiesSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer"]
+[node name="CopiesSpinBox" type="SpinBox" parent="VBoxContainer/GridContainer" unique_id=537445401]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -83,11 +97,11 @@ max_value = 500.0
 value = 20.0
 suffix = "nodes"
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1289867839]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_sep")
 
-[node name="SpanLabel" type="Label" parent="VBoxContainer"]
+[node name="SpanLabel" type="Label" parent="VBoxContainer" unique_id=1648371162]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 1)
@@ -95,7 +109,7 @@ text = "..."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="ExecuteButton" type="Button" parent="VBoxContainer"]
+[node name="ExecuteButton" type="Button" parent="VBoxContainer" unique_id=1189637503]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Distribute / Array"
