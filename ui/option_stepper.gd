@@ -19,6 +19,8 @@ signal value_changed(index: int)
     disabled = val
     _update_disabled()
 
+const STEP_REPEAT_INTERVAL_MS: int = 350
+
 var options_node: PanelContainer
 var total: int = 0
 var _focus_style: StyleBox
@@ -26,6 +28,7 @@ var _empty_style: StyleBoxEmpty = StyleBoxEmpty.new()
 var _pending_options: Array[String] = []
 var _arrow_left: TextureButton
 var _arrow_right: TextureButton
+var _last_step_msec: int = 0
 
 
 func _ready() -> void:
@@ -161,9 +164,19 @@ func _on_right() -> void:
 func _gui_input(event: InputEvent) -> void:
   if disabled:
     return
-  if event.is_action_pressed("ui_left"):
-    _on_left()
+  if event.is_action_pressed("ui_left", true):
     accept_event()
-  elif event.is_action_pressed("ui_right"):
-    _on_right()
+    if _can_step(event.is_echo()):
+      _on_left()
+  elif event.is_action_pressed("ui_right", true):
     accept_event()
+    if _can_step(event.is_echo()):
+      _on_right()
+
+
+func _can_step(is_echo: bool) -> bool:
+  var now := Time.get_ticks_msec()
+  if is_echo and now - _last_step_msec < STEP_REPEAT_INTERVAL_MS:
+    return false
+  _last_step_msec = now
+  return true
