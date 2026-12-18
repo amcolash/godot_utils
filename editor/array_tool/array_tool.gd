@@ -119,6 +119,8 @@ func _toggle_popup(from_button: Button) -> void:
 
     popup_panel.popup(Rect2i(popup_pos, req_size))
     popup_panel.reset_size()
+    if array_ui and array_ui.has_method("update_preview"):
+      array_ui.update_preview()
 
 
 func _on_selection_changed() -> void:
